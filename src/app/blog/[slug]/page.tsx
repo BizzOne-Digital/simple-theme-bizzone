@@ -8,7 +8,7 @@ import CtaBanner from "@/components/content/CtaBanner";
 import InlineText from "@/components/content/InlineText";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { PUBLISHED_POSTS, getPost, type BlogBlock } from "@/data/blog";
 
 export const dynamicParams = false;
@@ -57,6 +57,21 @@ function Block({ b }: { b: BlogBlock }) {
           <InlineText text={b.text} />
         </p>
       );
+    case "table":
+      return (
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+            <thead>
+              <tr>{b.head.map((h) => <th key={h} className="border-b border-white/10 bg-white/5 px-4 py-3 font-bold text-white">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r) => (
+                <tr key={r[0]}>{r.map((c, j) => <td key={j} className="border-b border-white/10 px-4 py-3 align-top leading-relaxed text-white/70"><InlineText text={c} /></td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     default:
       return <p className="mt-4 text-base leading-relaxed text-white/70"><InlineText text={b.text} /></p>;
   }
@@ -76,6 +91,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         data={[
           articleSchema({ title: post.title, description: post.description, path, datePublished: post.date, dateModified: post.updated }),
           breadcrumbSchema(crumbs),
+          ...(post.faqs?.length ? [faqSchema(post.faqs)] : []),
         ]}
       />
       <article className="section py-16 sm:py-20">
@@ -90,6 +106,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </header>
           <div className="mt-8 border-t border-white/10 pt-4">
             {post.body.map((b, i) => <Block key={i} b={b} />)}
+            {post.faqs?.length ? (
+              <>
+                <h2 className="mt-10 font-display text-2xl font-bold text-white sm:text-3xl">Frequently asked questions</h2>
+                {post.faqs.map((f) => (
+                  <div key={f.q}>
+                    <h3 className="mt-7 font-display text-lg font-bold text-white">{f.q}</h3>
+                    <p className="mt-2 text-base leading-relaxed text-white/70">{f.a}</p>
+                  </div>
+                ))}
+              </>
+            ) : null}
+            {post.sources && <p className="mt-10 text-xs leading-relaxed text-white/45">{post.sources}</p>}
           </div>
           <aside className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl glass p-6 sm:flex-row sm:items-center">
             <div>

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
-/** Renders text with inline [anchor text](/path) links as Next.js links. */
+/** Renders **bold** segments; the rest is plain text. */
+function Bold({ text }: { text: string }) {
+  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((t, i) => (/^\*\*[^*]+\*\*$/.test(t) ? <strong key={i} className="font-bold text-white">{t.slice(2, -2)}</strong> : <Fragment key={i}>{t}</Fragment>))}</>;
+}
+
+/** Renders text with inline [anchor text](/path) links as Next.js links, and **bold** text. */
 export default function InlineText({ text }: { text: string }) {
   const parts: React.ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -9,7 +14,7 @@ export default function InlineText({ text }: { text: string }) {
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
-    if (m.index > last) parts.push(<Fragment key={i++}>{text.slice(last, m.index)}</Fragment>);
+    if (m.index > last) parts.push(<Bold key={i++} text={text.slice(last, m.index)} />);
     const [, label, href] = m;
     const external = /^https?:\/\//.test(href);
     parts.push(
@@ -21,6 +26,6 @@ export default function InlineText({ text }: { text: string }) {
     );
     last = m.index + m[0].length;
   }
-  if (last < text.length) parts.push(<Fragment key={i++}>{text.slice(last)}</Fragment>);
+  if (last < text.length) parts.push(<Bold key={i++} text={text.slice(last)} />);
   return <>{parts}</>;
 }

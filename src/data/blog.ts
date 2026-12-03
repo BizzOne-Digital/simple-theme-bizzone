@@ -13,7 +13,8 @@ export type BlogBlock =
   | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
-  | { type: "callout"; text: string };
+  | { type: "callout"; text: string }
+  | { type: "table"; head: string[]; rows: string[][] };
 
 export interface BlogPost {
   slug: string;
@@ -31,9 +32,503 @@ export interface BlogPost {
   status: "published" | "draft";
   relatedService: { href: string; label: string };
   body: BlogBlock[];
+  /** Rendered as an FAQ section with FAQPage schema. */
+  faqs?: { q: string; a: string }[];
+  /** Small-print sources line shown at the end of the article. */
+  sources?: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    "slug": "how-much-does-seo-cost-in-canada",
+    "title": "How Much Does SEO Cost in Canada? A 2026 Pricing Guide for Small Businesses",
+    "seoTitle": "How Much Does SEO Cost in Canada? (2026 Pricing Guide)",
+    "description": "How much does SEO cost in Canada? See typical monthly prices for small businesses, what affects the cost, red flags to avoid and how to budget for real results.",
+    "excerpt": "Typical SEO price ranges for Canadian small businesses, what drives the cost, the red flags to avoid and how to set a budget that matches your goals.",
+    "keyword": "how much does SEO cost in Canada",
+    "category": "SEO",
+    "date": "2026-12-04",
+    "readingMinutes": 9,
+    "status": "published",
+    "relatedService": {
+      "href": "/services",
+      "label": "SEO services in Mississauga"
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Ask three agencies what SEO costs and you may get three very different answers: $300 a month, $1,500 a month, $5,000 a month. No wonder business owners feel unsure. Is the cheap one a bargain or a waste? Is the expensive one worth it?"
+      },
+      {
+        "type": "p",
+        "text": "This guide gives you the typical price ranges Canadian small businesses pay, explains what actually drives the cost, shows the red flags that should make you walk away, and helps you set a budget that matches your goals."
+      },
+      {
+        "type": "h2",
+        "text": "The short answer"
+      },
+      {
+        "type": "p",
+        "text": "For most small and local businesses in Canada, ongoing SEO typically costs **about $800 to $2,500 a month**, with single-city service businesses often near the lower end of that range. Projects in very competitive industries, or that cover many locations, can cost considerably more."
+      },
+      {
+        "type": "p",
+        "text": "Those numbers line up with wider industry data. In an Ahrefs survey of SEO professionals, the most commonly reported agency retainer band was **US$501 to US$1,000 per month**, and agencies were more likely than freelancers to charge above US$1,000. Canadian agency guides put realistic small-business retainers at roughly CAD $800 to $1,500 for a single city, and $500 to $5,000 across all small and mid-sized businesses."
+      },
+      {
+        "type": "callout",
+        "text": "The right question is not \"how cheap can I get SEO?\" but \"what work will this budget actually buy?\""
+      },
+      {
+        "type": "h2",
+        "text": "Common SEO pricing models"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Model",
+          "Typical range in Canada",
+          "Best for"
+        ],
+        "rows": [
+          [
+            "Monthly retainer",
+            "About $800 to $2,500 for most small businesses",
+            "Ongoing growth: on-page work, content, local SEO and reporting every month. The most common model in the industry."
+          ],
+          [
+            "One-time SEO audit",
+            "About $300 to $2,000 for a small business",
+            "Finding what is holding your site back before you commit."
+          ],
+          [
+            "Project or one-time setup",
+            "Varies by scope",
+            "A website launch, a migration, or fixing a specific technical problem."
+          ],
+          [
+            "Hourly consulting",
+            "Varies by provider",
+            "Advice for an in-house team that does the work itself."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ranges are drawn from public Canadian guides and industry surveys listed at the end of this article. They are typical market ranges, not quotes."
+      },
+      {
+        "type": "h2",
+        "text": "What affects the cost of SEO?"
+      },
+      {
+        "type": "h3",
+        "text": "1. How competitive your industry is"
+      },
+      {
+        "type": "p",
+        "text": "Ranking for \"lawyer Toronto\" takes far more work than ranking for \"mobile foot care Airdrie\". The more strong competitors you face, the more content, links and time you need."
+      },
+      {
+        "type": "h3",
+        "text": "2. How many locations you target"
+      },
+      {
+        "type": "p",
+        "text": "One city is simpler than five. Each additional area usually needs its own content and local work."
+      },
+      {
+        "type": "h3",
+        "text": "3. The condition of your website"
+      },
+      {
+        "type": "p",
+        "text": "A fast, well-built site needs less fixing. Missing page titles, broken redirects, slow pages or a site that Google cannot read properly all add work at the start."
+      },
+      {
+        "type": "h3",
+        "text": "4. How much content you need"
+      },
+      {
+        "type": "p",
+        "text": "Service pages, location pages and helpful blog articles are what people find in search. More content means more writing and more budget."
+      },
+      {
+        "type": "h3",
+        "text": "5. Local SEO and reviews"
+      },
+      {
+        "type": "p",
+        "text": "For local businesses, a well-managed Google Business Profile and a steady flow of genuine reviews can matter as much as the website itself."
+      },
+      {
+        "type": "h3",
+        "text": "6. Reporting and access"
+      },
+      {
+        "type": "p",
+        "text": "Good providers set up Google Search Console and Analytics and explain results in plain language. That takes time, and it is worth paying for."
+      },
+      {
+        "type": "h2",
+        "text": "What you should get for your money"
+      },
+      {
+        "type": "p",
+        "text": "Whatever the price, a monthly SEO plan should include clear, visible work. Ask for:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A starting audit of your website and your main competitors.",
+          "A keyword plan matched to the services you actually sell.",
+          "On-page improvements: page titles, descriptions, headings, internal links and images.",
+          "Technical fixes: indexing, sitemaps, speed and mobile issues.",
+          "New or improved content each month.",
+          "Local SEO work, including your Google Business Profile, for local businesses.",
+          "A monthly report showing impressions, clicks, rankings and leads, explained simply."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How long until SEO works?"
+      },
+      {
+        "type": "p",
+        "text": "SEO is not instant. Industry guides commonly put early movement at around **3 to 6 months**, and stronger results for competitive searches at **6 to 12 months** or more. Low-competition, local searches can move faster. The timeline depends on your site's starting point, how quickly changes are made, and how much competition you face."
+      },
+      {
+        "type": "p",
+        "text": "That is why monthly SEO is usually planned over several months, not weeks. If you need leads this month, paid ads on Google or Meta can bring traffic while SEO builds in the background. Our guide to [Google Ads vs Meta Ads for local businesses](/blog/google-ads-vs-meta-ads-for-local-businesses) explains the difference."
+      },
+      {
+        "type": "h2",
+        "text": "Red flags: when cheap SEO costs you more"
+      },
+      {
+        "type": "callout",
+        "text": "**Be careful if a provider:** guarantees a #1 ranking or \"page one in 30 days\"; will not explain what work they do each month; charges a very low fee with no reporting; offers \"thousands of backlinks\" for a small price; or asks you to sign a long contract before showing any plan. Guaranteed rankings are a warning sign, and low-quality links can harm your site."
+      },
+      {
+        "type": "p",
+        "text": "Very cheap SEO often means automated tasks with no real strategy. You save money each month but see no leads, which is the most expensive outcome of all."
+      },
+      {
+        "type": "h2",
+        "text": "How to set your SEO budget"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Start with your numbers.** What is one new customer worth to you? If a client is worth $2,000 over a year, even a few extra leads a month can pay for SEO.",
+          "**Match the budget to the competition.** A local service business in one city needs less than a national e-commerce store.",
+          "**Plan for at least 6 months.** Judge SEO on trend lines, not week-by-week rankings.",
+          "**Combine with ads if you need leads now.** Many businesses run a small ad budget while SEO grows.",
+          "**Ask for a clear plan before you sign.** You should know exactly what work happens in month one, two and three."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Building a new site at the same time? See [how much a small business website costs in Canada](/blog/how-much-does-a-small-business-website-cost-in-canada)."
+      },
+      {
+        "type": "h2",
+        "text": "SEO for Mississauga and GTA businesses"
+      },
+      {
+        "type": "p",
+        "text": "For businesses in Mississauga and the Greater Toronto Area, competition is real but so is the opportunity. Most people search for local services with their city in the query, and many choose from the Google map results. A plan that combines on-page fixes, local content, a strong Google Business Profile and genuine reviews usually gives the best return for local service businesses. Our [local SEO checklist for Mississauga businesses](/blog/local-seo-checklist-for-mississauga-businesses) walks through the basics you can start today."
+      },
+      {
+        "type": "callout",
+        "text": "**Not sure what SEO should cost for your business?** BizzOne Digital offers a free growth audit: we review your website, your ads and your follow-up, and show you the fastest wins, with no obligation. See our [SEO and digital marketing services in Mississauga](/digital-marketing-mississauga), explore our [case studies](/case-studies), or [book your free audit](/contact)."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does SEO cost per month in Canada?",
+        "a": "Most Canadian small businesses pay roughly $800 to $2,500 a month for ongoing SEO, depending on competition, the number of locations and how much content is needed."
+      },
+      {
+        "q": "Is $500 a month enough for SEO?",
+        "a": "It can cover limited local work for a small business in a low-competition area, but it rarely covers content, technical fixes and reporting together. Ask exactly what work is included."
+      },
+      {
+        "q": "Why is SEO a monthly cost?",
+        "a": "Search results change constantly. Competitors publish new content, Google updates its systems, and your site needs new pages and improvements. Ongoing work keeps you visible."
+      },
+      {
+        "q": "How long does it take to see SEO results?",
+        "a": "Many businesses see early movement in about 3 to 6 months, with stronger results over 6 to 12 months, depending on competition and how quickly changes are made."
+      },
+      {
+        "q": "Can anyone guarantee first-page rankings?",
+        "a": "No. Rankings depend on Google and on your competitors. Treat any guarantee of a specific ranking as a red flag."
+      },
+      {
+        "q": "Is a one-time SEO audit worth it?",
+        "a": "Yes, if you want to know what is holding your website back before committing to a monthly plan. A good audit gives you a clear, prioritised list of fixes."
+      }
+    ],
+    "sources": "Sources: Ahrefs (SEO pricing survey of SEO professionals), SE Ranking (SEO pricing survey insights), Experts.ca (How much does an SEO agency cost in Canada), Digital Estate Media (SEO cost for small business in Canada, 2026), Heytony (How much does SEO cost), Semrush, Orbit Media and Search Engine Land (how long SEO takes). Ranges are typical market figures, not BizzOne Digital prices."
+  },
+  {
+    "slug": "how-to-choose-a-digital-marketing-agency-mississauga",
+    "title": "How to Choose a Digital Marketing Agency in Mississauga: 12 Questions to Ask Before You Hire",
+    "seoTitle": "How to Choose a Digital Marketing Agency in Mississauga",
+    "description": "Hiring a digital marketing agency in Mississauga? Use these 12 questions, red flags and a simple checklist to pick an agency that brings real leads, not excuses.",
+    "excerpt": "12 practical questions to ask any digital marketing agency in Mississauga or the GTA, the red flags to watch for, and a simple checklist to compare your options.",
+    "keyword": "digital marketing agency Mississauga",
+    "category": "Digital Marketing",
+    "date": "2026-12-04",
+    "readingMinutes": 9,
+    "status": "published",
+    "relatedService": {
+      "href": "/digital-marketing-mississauga",
+      "label": "Digital marketing agency in Mississauga"
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "Hiring a marketing agency should feel like adding a growth team to your business. Too often it feels like paying a monthly bill and waiting. Reports full of jargon, ads that get clicks but no customers, and an account manager who is hard to reach."
+      },
+      {
+        "type": "p",
+        "text": "The difference usually comes down to who you hire, and how you check them before you sign. This guide gives you 12 practical questions to ask any digital marketing agency in Mississauga or the GTA, the red flags to watch for, and a simple checklist to compare your options."
+      },
+      {
+        "type": "h2",
+        "text": "First, know what you need"
+      },
+      {
+        "type": "p",
+        "text": "Before you talk to anyone, write down your goal in one sentence. For example: \"We want 30 more booked appointments a month,\" or \"We need our new website live and getting found on Google.\" Then note which of these you actually need:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Service",
+          "When it helps most"
+        ],
+        "rows": [
+          [
+            "Google Ads",
+            "People already search for what you sell and you want leads quickly."
+          ],
+          [
+            "Meta (Facebook and Instagram) ads",
+            "You want to reach people in your area before they start searching, or sell visual products and offers."
+          ],
+          [
+            "SEO",
+            "You want steady leads from Google over time without paying per click."
+          ],
+          [
+            "Website",
+            "Your current site is slow, hard to use on phones, or does not turn visitors into enquiries."
+          ],
+          [
+            "Content and social media",
+            "You need regular posts, photos and videos to build trust."
+          ],
+          [
+            "CRM and automation",
+            "Leads come in but follow-up is slow or inconsistent."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Knowing this helps you spot whether an agency is recommending what you need, or simply selling what they have."
+      },
+      {
+        "type": "h2",
+        "text": "12 questions to ask before you hire"
+      },
+      {
+        "type": "h3",
+        "text": "1. What results have you achieved for businesses like mine?"
+      },
+      {
+        "type": "p",
+        "text": "Ask for case studies with real numbers, ideally from your industry or a similar local service business. \"We grew engagement\" is not a result. \"Cost per lead went from $X to $Y\" is."
+      },
+      {
+        "type": "h3",
+        "text": "2. Who will actually work on my account?"
+      },
+      {
+        "type": "p",
+        "text": "Will you have one point of contact? Is the work done in-house or passed to freelancers you never meet?"
+      },
+      {
+        "type": "h3",
+        "text": "3. How will you report results, and how often?"
+      },
+      {
+        "type": "p",
+        "text": "You should get a monthly report you can understand: spend, leads, cost per lead and what changed. If you cannot explain the report to your business partner, it is not a good report."
+      },
+      {
+        "type": "h3",
+        "text": "4. Who owns the ad accounts, the website and the data?"
+      },
+      {
+        "type": "p",
+        "text": "Your ad accounts, Google Business Profile, analytics, domain and website should be in your name. If you leave, you should keep them."
+      },
+      {
+        "type": "h3",
+        "text": "5. Is ad spend billed separately, and is it marked up?"
+      },
+      {
+        "type": "p",
+        "text": "Ask whether you pay Google and Meta directly, or whether the agency adds a margin on top of your ad budget. Transparency here tells you a lot."
+      },
+      {
+        "type": "h3",
+        "text": "6. Are you verified or certified on the platforms you manage?"
+      },
+      {
+        "type": "p",
+        "text": "Look for Google and Meta verification or certification. It is not everything, but it shows a real, accountable business."
+      },
+      {
+        "type": "h3",
+        "text": "7. What happens in the first 30 days?"
+      },
+      {
+        "type": "p",
+        "text": "A good agency can describe its onboarding: audit, tracking setup, first campaigns or fixes, and when you will see the first report."
+      },
+      {
+        "type": "h3",
+        "text": "8. How do you track leads, not just clicks?"
+      },
+      {
+        "type": "p",
+        "text": "Calls, form fills, WhatsApp messages and bookings should all be tracked. Clicks and likes alone do not pay the bills."
+      },
+      {
+        "type": "h3",
+        "text": "9. Can you handle follow-up, not just traffic?"
+      },
+      {
+        "type": "p",
+        "text": "Many businesses lose leads because nobody calls back fast enough. Ask whether the agency can set up CRM and automation so every enquiry gets a quick reply. See [what CRM automation is and how a small business can use it](/blog/what-is-crm-automation)."
+      },
+      {
+        "type": "h3",
+        "text": "10. What contract terms do you use?"
+      },
+      {
+        "type": "p",
+        "text": "Understand the minimum term, notice period and what happens to your assets if you leave."
+      },
+      {
+        "type": "h3",
+        "text": "11. What will it cost, and what exactly is included?"
+      },
+      {
+        "type": "p",
+        "text": "Get the price in writing with a clear list of deliverables. Compare what you get, not just the monthly number."
+      },
+      {
+        "type": "h3",
+        "text": "12. Can I speak to a current client or read reviews?"
+      },
+      {
+        "type": "p",
+        "text": "Google reviews and real client conversations are some of the best signals you have."
+      },
+      {
+        "type": "h2",
+        "text": "Red flags to watch for"
+      },
+      {
+        "type": "callout",
+        "text": "**Walk away if an agency:** guarantees a #1 ranking on Google or a fixed number of sales; will not show you real results; keeps your ad accounts or website in its own name; hides how much of your budget goes to ads; locks you into a long contract before showing a plan; or sends reports full of jargon with no leads or cost per lead."
+      },
+      {
+        "type": "h2",
+        "text": "Local agency or remote agency?"
+      },
+      {
+        "type": "p",
+        "text": "A local Mississauga agency understands your market: the neighbourhoods, the competition and how local customers search. It is also easier to meet in person when you need to. That said, location matters less than transparency, results and communication. Whichever you choose, use the same questions."
+      },
+      {
+        "type": "h2",
+        "text": "Quick comparison checklist"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Shows real case studies with numbers",
+          "Gives you one clear point of contact",
+          "Sends a monthly report you understand",
+          "Keeps ad accounts, website and data in your name",
+          "Is transparent about ad spend and fees",
+          "Is verified or certified on Google and Meta",
+          "Tracks calls, forms and bookings, not just clicks",
+          "Can set up follow-up and automation",
+          "Explains the first 30 days in detail",
+          "Puts price and deliverables in writing"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How BizzOne Digital answers these questions"
+      },
+      {
+        "type": "p",
+        "text": "We wrote this guide because these are the questions we would want answered too. Here is how we work:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Results:** we have helped 500+ businesses across Canada and the US, and our [case studies](/case-studies) show real client numbers.",
+          "**One point of contact:** every client has a dedicated account lead, supported by our team of 25+ people.",
+          "**Clear reporting:** monthly reports show spend, leads and cost per lead in plain language.",
+          "**Transparent ad spend:** your ad spend is billed directly by Meta and Google, never marked up.",
+          "**Verified:** we are verified on Meta and Google, and our team is certified in Meta Ads and Google Ads.",
+          "**Everything connected:** ads, SEO, websites, content and CRM automation managed by one team, tracked in one place.",
+          "**Packages that grow with you:** start with one service, for example a Meta or Google ads plan from $99 a month, and add more as the leads come in."
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "**Comparing agencies?** Start with a free growth audit. We review your ads, website and follow-up and show you the fastest wins, with no obligation, and we reply within 24 to 48 hours. Learn more about our [digital marketing agency in Mississauga](/digital-marketing-mississauga), see our [case studies](/case-studies) and [pricing](/pricing), read [about us](/about), or [book your free audit](/contact)."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do I choose the right digital marketing agency?",
+        "a": "Start with a clear goal, then compare agencies on real results, transparency about ad spend and fees, clear reporting, who owns your accounts, and how they track leads. Use the 12 questions in this guide."
+      },
+      {
+        "q": "How much does a digital marketing agency cost in Mississauga?",
+        "a": "It depends on the services. Ad management, SEO, websites and content are priced differently. Always compare the deliverables included, not just the monthly price, and ask whether ad spend is billed separately."
+      },
+      {
+        "q": "Should my business use Google Ads or Meta ads?",
+        "a": "Google Ads works best when people already search for your service. Meta ads reach people before they search. Many local businesses use both. Our guide to Google Ads vs Meta Ads explains the difference."
+      },
+      {
+        "q": "Should I own my ad accounts and website?",
+        "a": "Yes. Your ad accounts, analytics, Google Business Profile, domain and website should be in your business's name so you keep them if you change agencies."
+      },
+      {
+        "q": "How quickly will I see results from a marketing agency?",
+        "a": "Paid ads can bring leads within weeks once campaigns are live. SEO usually takes several months to build. A good agency will set realistic expectations in writing."
+      },
+      {
+        "q": "What is a red flag when hiring a marketing agency?",
+        "a": "Guaranteed rankings or sales, hidden ad spend, accounts kept in the agency's name, long contracts without a plan, and reports with no leads or cost per lead."
+      }
+    ],
+    "sources": "Notes: BizzOne Digital figures are taken from bizzonedigital.com on 3 December 2026. Guidance in this article is general and based on common industry practice."
+  },
   {
     slug: "how-much-does-a-small-business-website-cost-in-canada",
     title: "How Much Does a Small Business Website Cost in Canada?",
